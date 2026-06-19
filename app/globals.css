@@ -3,16 +3,16 @@
 @theme {
   --color-bg: #FFFFFF;
   --color-bg-soft: #F5F5F7;
+  --color-bg-dark: #1D1D1F;
   --color-ink: #1D1D1F;
   --color-ink-soft: #6E6E73;
-  --color-ink-faint: #AEAEB2;
+  --color-ink-faint: #86868B;
   --color-line: #D2D2D7;
   --color-teal: #0A6E6E;
   --color-teal-light: #E6F4F4;
-  --color-coral: #D4602F;
+  --color-teal-bright: #14B8B8;
 
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -30,8 +30,9 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
 }
 
 a {
@@ -44,33 +45,25 @@ a {
   color: var(--color-teal);
 }
 
-/* Smooth gradient mesh for hero — modern, not blob-y */
-.hero-glow {
+/* Apple-style soft shadow */
+.shadow-card {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04), 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04), 0 20px 50px rgba(0, 0, 0, 0.10);
+}
+
+/* Smooth hover */
+.smooth-hover {
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Hero gradient - subtle, modern */
+.hero-bg {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(10, 110, 110, 0.08), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(212, 96, 47, 0.05), transparent 50%);
-}
-
-/* Subtle grid for section backgrounds */
-.dot-grid {
-  background-image: radial-gradient(circle, #D2D2D7 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: center;
-}
-
-/* Card lift on hover */
-.card-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card-lift:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-}
-
-/* Screenshot tilt */
-.screenshot-tilt {
-  transition: transform 0.3s ease;
-}
-.screenshot-tilt:hover {
-  transform: translateY(-4px);
+    radial-gradient(ellipse 90% 60% at 50% -20%, rgba(10, 110, 110, 0.06), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(20, 184, 184, 0.04), transparent 40%),
+    #FFFFFF;
 }
